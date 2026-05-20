@@ -20,13 +20,16 @@ MANAGEMENT_KEYWORDS = [
 def classify_document(text):
     text_lower = text.lower()
 
-    scores = {
-        "legal": sum(1 for kw in LEGAL_KEYWORDS if kw in text_lower),
-        "hr": sum(1 for kw in HR_KEYWORDS if kw in text_lower),
-        "management": sum(1 for kw in MANAGEMENT_KEYWORDS if kw in text_lower),
-    }
+    legal_score = sum(1 for kw in LEGAL_KEYWORDS if kw in text_lower)
+    hr_score = sum(1 for kw in HR_KEYWORDS if kw in text_lower)
+    management_score = sum(1 for kw in MANAGEMENT_KEYWORDS if kw in text_lower)
 
-    return max(scores, key=scores.get)
+    if legal_score > hr_score and legal_score > management_score:
+        return "legal"
+    elif hr_score > management_score:
+        return "hr"
+    else:
+        return "management"
 
 
 def main():
