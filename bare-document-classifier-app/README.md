@@ -1,0 +1,1 @@
+Document Classifier takes a file, extracts its text, and returns a label: what type of document it is, how sensitive it is, and a confidence score. High-confidence results are stored automatically. Low-confidence results go to a reviewer.
