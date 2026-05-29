@@ -7,7 +7,7 @@ from models import ClassificationResult
 
 
 def route(result: ClassificationResult) -> ClassificationResult:
-    if result.confidence >= config.CONFIDENCE_THRESHOLD:
+    if result.confidence < config.CONFIDENCE_THRESHOLD:
         _save(result, config.STORAGE_DIR)
         result.routed_to = "stored"
     else:
